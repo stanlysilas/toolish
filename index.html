@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f5f7" />
+    <meta name="description" content="A private, local-first toolbox for images, PDFs, text, data, files, audio, and everyday utilities." />
+    <title>Toolish — useful tools, right here</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="vendor/pdf-lib.min.js"></script>
+    <script defer src="vendor/fflate.js"></script>
+    <script defer src="vendor/qrcode-generator.js"></script>
+    <script defer src="extra-tools.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <main class="main-content">
+        <header class="topbar">
+          <a class="brand" href="#home" data-home-link aria-label="Toolish home">
+            <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M8 5h11l5 5v17H8z"/><path d="M19 5v5h5M12 15h8m-8 4h8"/></svg></span>
+            <span class="brand-copy"><strong>Toolish</strong></span>
+          </a>
+          <nav class="site-nav" aria-label="Tool categories">
+            <button type="button" data-category-filter="all" aria-pressed="true">All tools</button>
+            <button type="button" data-category-filter="image" aria-pressed="false">Images</button>
+            <button type="button" data-category-filter="pdf" aria-pressed="false">PDFs</button>
+            <button type="button" data-category-filter="text" aria-pressed="false">Text</button>
+            <button type="button" data-category-filter="files" aria-pressed="false">Files</button>
+          </nav>
+          <div class="global-search">
+            <span class="search-icon" data-lucide="search" aria-hidden="true"></span>
+            <label class="sr-only" for="tool-search">Search tools</label>
+            <input id="tool-search" type="search" placeholder="Search tools…" autocomplete="off" />
+            <kbd aria-hidden="true">/</kbd>
+          </div>
+          <div class="topbar-right"><button class="help-button" type="button" aria-label="About Toolish" data-about><span data-lucide="info"></span></button></div>
+        </header>
+
+        <div class="announcement"><span>Your files stay on this device.</span><button type="button" data-about>Learn how privacy works <span data-lucide="arrow-up-right" aria-hidden="true"></span></button></div>
+        <section class="home-view" data-view="home">
+          <section class="welcome-row">
+            <div class="hero-copy">
+              <div class="eyebrow">TOOLISH</div>
+              <h1>Everyday file work,<br /><span>made simpler.</span></h1>
+              <p class="intro">Resize photos, merge PDFs, tidy text, and take care of the little jobs. All in your browser, all on your device.</p>
+              <div class="welcome-actions"><button class="button button-dark" type="button" data-browse-tools>Explore all tools <span class="button-arrow" data-lucide="arrow-up-right"></span></button><button class="button-link" type="button" data-about>How it works <span aria-hidden="true">›</span></button></div>
+            </div>
+            <div class="hero-art" aria-label="A preview of Toolish tools running on this device">
+              <div class="preview-window">
+                <div class="preview-window-bar"><span class="window-lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="preview-brand">Toolish</span><span class="preview-search-line"><span data-lucide="search" aria-hidden="true"></span>Search tools</span></div>
+                <div class="preview-content">
+                  <div class="preview-heading"><span>YOUR TOOLBOX</span><strong>Small jobs.<br /><em>Out of the way.</em></strong></div>
+                  <div class="preview-tools">
+                    <div class="preview-tool"><span data-lucide="image" aria-hidden="true"></span><b>Resize image</b><small>Adjust size and format</small></div>
+                    <div class="preview-tool"><span data-lucide="files" aria-hidden="true"></span><b>Merge PDFs</b><small>Put pages together</small></div>
+                    <div class="preview-tool"><span data-lucide="code-xml" aria-hidden="true"></span><b>Format JSON</b><small>Make data readable</small></div>
+                    <div class="preview-tool"><span data-lucide="audio-lines" aria-hidden="true"></span><b>Trim audio</b><small>Keep the good part</small></div>
+                  </div>
+                  <div class="preview-caption"><span class="preview-check" data-lucide="shield-check" aria-hidden="true"></span> Files stay in this browser</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="tools-section" id="toolbox">
+            <div class="section-heading"><div><div class="eyebrow">THE TOOLBOX</div><h2>Find your next little fix.</h2></div><span class="tool-count" id="tool-count">7 tools</span></div>
+            <div class="category-row" id="category-row" role="group" aria-label="Filter tools by type">
+              <button class="category-chip active" type="button" data-category-filter="all" aria-pressed="true">All tools</button>
+              <button class="category-chip" type="button" data-category-filter="image" aria-pressed="false">Images</button>
+              <button class="category-chip" type="button" data-category-filter="pdf" aria-pressed="false">PDFs</button>
+              <button class="category-chip" type="button" data-category-filter="text" aria-pressed="false">Text</button>
+              <button class="category-chip" type="button" data-category-filter="data" aria-pressed="false">Data</button>
+              <button class="category-chip" type="button" data-category-filter="files" aria-pressed="false">Files</button>
+              <button class="category-chip" type="button" data-category-filter="utilities" aria-pressed="false">Utilities</button>
+              <button class="category-chip" type="button" data-category-filter="audio" aria-pressed="false">Audio</button>
+              <button class="category-chip" type="button" data-category-filter="privacy" aria-pressed="false">Privacy</button>
+            </div>
+            <div class="tool-grid" id="tool-grid">
+              <button class="tool-card image-card" data-open-tool="image" data-index="01" data-category="image" data-search="resize upscale enlarge convert format image photos">
+                <span class="tool-card-top"><span class="tool-card-icon icon-image"><span data-lucide="image"></span></span><span class="card-arrow" data-lucide="arrow-up-right"></span></span>
+                <strong>Resize & convert</strong><small>Resize, enlarge, or change image format.</small><span class="tool-tags"><i>PNG</i><i>JPG</i><i>WEBP</i></span>
+              </button>
+              <button class="tool-card compress-card" data-open-tool="compress" data-index="02" data-category="image" data-search="compress reduce smaller size optimize webp jpg photo image">
+                <span class="tool-card-top"><span class="tool-card-icon icon-compress"><span data-lucide="minimize-2"></span></span><span class="card-arrow" data-lucide="arrow-up-right"></span></span>
+                <strong>Compress images</strong><small>Make image files smaller and compare the result.</small><span class="tool-tags"><i>SMALLER FILES</i><i>WEBP</i></span>
+              </button>
+              <button class="tool-card rotate-card" data-open-tool="rotate" data-index="03" data-category="image" data-search="rotate turn flip mirror image photo">
+                <span class="tool-card-top"><span class="tool-card-icon icon-rotate"><span data-lucide="rotate-cw"></span></span><span class="card-arrow" data-lucide="arrow-up-right"></span></span>
+                <strong>Rotate & flip</strong><small>Turn photos upright or mirror them in one click.</small><span class="tool-tags"><i>ROTATE</i><i>FLIP</i></span>
+              </button>
+              <button class="tool-card bg-card" data-open-tool="background" data-index="04" data-category="image" data-search="remove background transparent portrait person people cutout image">
+                <span class="tool-card-top"><span class="tool-card-icon icon-bg"><span data-lucide="scan-face"></span></span><span class="card-arrow" data-lucide="arrow-up-right"></span></span>
+                <strong>Remove background</strong><small>Automatic portrait cutout with soft edges.</small><span class="tool-tags"><i>ON-DEVICE AI</i><i>PNG</i></span>
+              </button>
+              <button class="tool-card pdf-card" data-open-tool="merge" data-index="05" data-category="pdf" data-search="merge combine join pdf documents files">
+                <span class="tool-card-top"><span class="tool-card-icon icon-pdf"><span data-lucide="files"></span></span><span class="card-arrow" data-lucide="arrow-up-right"></span></span>
+                <strong>Merge PDFs</strong><small>Combine documents and choose their order.</small><span class="tool-tags"><i>PDF</i></span>
+              </button>
+              <button class="tool-card split-card" data-open-tool="split" data-index="06" data-category="pdf" data-search="split extract separate select pages pdf document">
+                <span class="tool-card-top"><span class="tool-card-icon icon-split"><span data-lucide="file-minus-2"></span></span><span class="card-arrow" data-lucide="arrow-up-right"></span></span>
+                <strong>Split a PDF</strong><small>Extract a range or save pages separately.</small><span class="tool-tags"><i>PDF</i></span>
+              </button>
+              <button class="tool-card convert-card" data-open-tool="imagepdf" data-index="07" data-category="pdf" data-search="images to pdf convert pictures photos document">
+                <span class="tool-card-top"><span class="tool-card-icon icon-convert"><span data-lucide="file-image"></span></span><span class="card-arrow" data-lucide="arrow-up-right"></span></span>
+                <strong>Images to PDF</strong><small>Turn images into a clean multipage document.</small><span class="tool-tags"><i>PDF</i></span>
+              </button>
+            </div>
+            <div id="search-empty" class="search-empty" hidden><span class="empty-search-icon" data-lucide="search"></span><strong>No tools found</strong><p>Try another word or choose a different category.</p></div>
+          </section>
+          <footer class="home-footer"><span>MADE FOR THE SMALL JOBS THAT ADD UP</span><span>Toolish · static, local-first, no account</span></footer>
+        </section>
+
+        <section class="tool-view" data-view="tool" hidden>
+          <button class="back-link" data-home-link><span aria-hidden="true">←</span> All tools</button>
+          <div class="tool-page-heading"><div><div class="eyebrow" id="tool-kicker">IMAGE STUDIO</div><h1 id="tool-title">Resize and convert</h1><p id="tool-description" class="tool-description"></p></div><span class="private-pill"><span class="status-dot"></span>Runs on your device</span></div>
+          <div id="tool-body"></div>
+          <footer class="tool-footer"><span>YOUR FILES NEVER LEAVE THIS TAB</span><span>Toolish</span></footer>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="about-dialog" class="about-dialog">
+      <button class="dialog-close" type="button" data-close-about aria-label="Close"><span data-lucide="x"></span></button>
+      <div class="eyebrow">A NOTE FROM THE WORKSHOP</div><h2>Simple tools.<br /><em>Private by default.</em></h2>
+      <p>Toolish runs your work in this browser. It sends no files to a server. The first visit caches the local tool files and portrait model; after that, the toolbox can work offline.</p>
+      <p class="dialog-small">Portrait cutout uses an on-device people segmentation model. It keeps people, hair, and clothes; it is not a general object cutout. Upscaling uses browser resampling, not generative reconstruction.</p>
+      <button class="button button-dark" type="button" data-close-about>Got it</button>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
