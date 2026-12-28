@@ -17,6 +17,7 @@ Toolish is a static, light, Apple-inspired toolbox for small everyday jobs. It r
 - Merge PDFs and choose their order.
 - Extract a page range or save selected pages separately.
 - Turn images into a multipage PDF.
+- Add page numbers and an optional text watermark to a new PDF copy.
 
 ### Text and data
 
@@ -25,6 +26,7 @@ Toolish is a static, light, Apple-inspired toolbox for small everyday jobs. It r
 - Preview a safe Markdown subset.
 - Format, minify, and validate JSON.
 - Convert CSV and JSON, and preview a table.
+- Encode or decode URL components, UTF-8 Base64, and common HTML entities.
 
 ### Files
 
@@ -32,6 +34,7 @@ Toolish is a static, light, Apple-inspired toolbox for small everyday jobs. It r
 - Batch rename into numbered copies packaged in a ZIP.
 - Inspect file details, image dimensions, audio duration, and PDF page count when supported.
 - Calculate SHA-256, SHA-384, or SHA-512 file checksums.
+- Generate batches of UUID version 4 identifiers.
 
 ### Utilities
 
@@ -40,6 +43,8 @@ Toolish is a static, light, Apple-inspired toolbox for small everyday jobs. It r
 - Convert Unix timestamps and local date/time values.
 - Calculate percentages, ratios, and percentage changes.
 - Check text/background color contrast against common WCAG thresholds.
+- Calculate the days between dates or add and subtract days.
+- Extract a set of representative colors from an image and copy their hex values.
 
 ### Audio and privacy
 

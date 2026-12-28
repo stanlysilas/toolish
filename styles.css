@@ -214,6 +214,10 @@ input[type="radio"] { width: 18px; height: 18px; accent-color: var(--primary); }
 .mini-button:disabled { opacity: .4; cursor: default; }
 .mini-button .lucide-icon { width: 15px; height: 15px; }
 .empty-list { padding: 20px 14px; border: 1px dashed #c8c8ce; border-radius: 14px; color: #6e6e73; font-size: 13px; line-height: 1.55; text-align: center; }
+.palette-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(116px, 1fr)); gap: 12px; }
+.palette-swatch { min-height: 108px; padding: 8px; display: flex; align-items: end; border: 1px solid #00000012; border-radius: 15px; color: #1d1d1f; background: var(--swatch); box-shadow: inset 0 0 0 1px #ffffff22; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
+.palette-swatch:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px #ffffff22, 0 5px 14px #00000012; }
+.palette-code { padding: 5px 8px; border: 1px solid #ffffff8c; border-radius: 999px; color: #1d1d1f; background: #ffffffd9; font: 600 12px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .02em; }
 .radio-stack { display: grid; gap: 8px; }
 .radio-option { padding: 14px; display: flex; align-items: flex-start; gap: 11px; border: 1px solid #d2d2d7; border-radius: 14px; color: #424245; background: #fff; font-size: 14px; cursor: pointer; }
 .radio-option:has(input:checked) { border-color: #80b7ed; background: #f7fbff; box-shadow: inset 0 0 0 1px #80b7ed; }

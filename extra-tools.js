@@ -17,6 +17,11 @@
     audio: { kicker: "AUDIO TOOLS", title: "Trim audio", description: "Inspect an audio clip, select a range, and save it as WAV." },
     metadata: { kicker: "PRIVACY TOOLS", title: "Strip image metadata", description: "Re-encode an image to remove embedded EXIF and location metadata." },
     password: { kicker: "PRIVACY TOOLS", title: "Password generator", description: "Make a random password on this device with the character groups you choose." },
+    codec: { kicker: "TEXT TOOLS", title: "Encode and decode text", description: "Convert text to or from URL, Base64, and HTML entity formats." },
+    dates: { kicker: "QUICK UTILITIES", title: "Date calculator", description: "Find the days between dates or work out a date in the future or past." },
+    uuid: { kicker: "QUICK UTILITIES", title: "UUID generator", description: "Create one or many random version 4 IDs with your browser's secure random generator." },
+    palette: { kicker: "IMAGE STUDIO", title: "Image color palette", description: "Extract a small set of representative colors from an image, entirely on this device." },
+    pdfstamp: { kicker: "PDF DESK", title: "Number and mark PDF pages", description: "Add page numbers, an optional text watermark, or both to a new PDF copy." },
   };
   const cards = [
     ["cleanup", "Clean up text", "Fix whitespace, line order, duplicates, and case.", "text", "file-minus-2", "TEXT · LINES", "trim sort deduplicate lowercase uppercase word count"],
@@ -35,6 +40,11 @@
     ["audio", "Trim audio", "Inspect a clip, set a range, and export WAV.", "audio", "rotate-cw", "AUDIO · WAV", "sound music cut crop duration waveform"],
     ["metadata", "Strip image metadata", "Remove embedded camera and location details.", "privacy", "shield-check", "EXIF · IMAGE", "privacy location gps camera remove data"],
     ["password", "Password generator", "Generate a strong random password locally.", "privacy", "shield-check", "SECURE · RANDOM", "passphrase secret key crypto"],
+    ["codec", "Encode and decode text", "Convert text to URL, Base64, or HTML entity format.", "text", "code-xml", "URL · BASE64 · HTML", "encode decode escape unescape unicode web string"],
+    ["dates", "Date calculator", "Count days between dates or add and subtract days.", "utilities", "rotate-cw", "DATES · DAYS", "date time days between add subtract calendar deadline"],
+    ["uuid", "UUID generator", "Create secure random version 4 IDs in batches.", "utilities", "shield-check", "UUID · RANDOM", "guid identifier id token unique batch random"],
+    ["palette", "Image color palette", "Pick representative colors from a local image.", "image", "image", "COLOR · IMAGE", "palette dominant colors swatches hex brand design"],
+    ["pdfstamp", "Number and mark PDF pages", "Add page numbers or a simple text watermark.", "pdf", "file-image", "PDF · PAGE TOOLS", "page numbers watermark footer mark document"],
   ];
   const templates = {
     cleanup: '<div class="workbench-grid"><section class="panel"><div class="panel-heading"><h2>Text to tidy</h2><span class="step-label">INPUT</span></div><label class="field-label" for="clean-input">Paste or type text</label><textarea class="utility-textarea" id="clean-input" placeholder="Paste text here…"></textarea><div class="utility-actions"><button class="button button-light" data-clean="trim">Trim edges</button><button class="button button-light" data-clean="blank">Remove blank lines</button><button class="button button-light" data-clean="unique">Remove duplicates</button><button class="button button-light" data-clean="sort">Sort lines</button><button class="button button-light" data-clean="lower">lowercase</button><button class="button button-light" data-clean="upper">UPPERCASE</button><button class="button button-light" data-clean="title">Title Case</button></div><p class="notice" id="clean-stats" role="status"></p></section><section class="panel"><div class="panel-heading"><h2>Clean result</h2><span class="step-label">OUTPUT</span></div><textarea class="utility-textarea" id="clean-output" placeholder="Your cleaned text appears here…"></textarea><div class="form-actions"><button class="button button-dark" id="clean-copy">Copy result</button><button class="button button-quiet" id="clean-use">Use as input</button></div></section></div>',
@@ -53,6 +63,11 @@
     audio: '<div class="workbench-grid"><section class="panel"><div class="panel-heading"><h2>Choose an audio file</h2><span class="step-label">SOURCE</span></div><label class="dropzone" id="audio-drop"><input id="audio-file" type="file" accept="audio/*" /><span class="drop-icon"><span data-lucide="upload"></span></span><strong>Choose audio to inspect or trim</strong><small>Supported formats depend on the browser.</small></label><div class="file-chip" id="audio-chip"></div><audio class="audio-player" id="audio-player" controls hidden></audio><div class="metric-result" id="audio-info">Choose an audio file.</div></section><section class="panel"><div class="panel-heading"><h2>Select a section</h2><span class="step-label">EXPORT WAV</span></div><div class="form-stack"><div class="field-row"><label><span class="field-label">Start (seconds)</span><input class="form-control" id="audio-start" type="number" min="0" step="0.01" value="0" /></label><label><span class="field-label">End (seconds)</span><input class="form-control" id="audio-end" type="number" min="0" step="0.01" placeholder="Full length" /></label></div><button class="button button-dark" id="audio-run" disabled>Export selection as WAV</button><p class="notice" id="audio-notice" role="status">Select a clip to begin.</p><div class="result-box" id="audio-result" hidden></div><div class="info-callout">WAV is uncompressed and can be much larger than the source.</div></div></section></div>',
     metadata: '<div class="workbench-grid"><section class="panel"><div class="panel-heading"><h2>Choose an image</h2><span class="step-label">SOURCE</span></div><label class="dropzone" id="metadata-drop"><input id="metadata-file" type="file" accept="image/jpeg,image/png,image/webp" /><span class="drop-icon"><span data-lucide="upload"></span></span><strong>Choose a JPEG, PNG, or WebP image</strong><small>Re-encoding creates a clean copy.</small></label><div class="file-chip" id="metadata-chip"></div><div class="preview-wrap"><canvas id="metadata-preview" hidden></canvas><span class="preview-empty" id="metadata-empty">Image preview will appear here</span></div></section><section class="panel"><div class="panel-heading"><h2>Save a clean copy</h2><span class="step-label">STRIP METADATA</span></div><div class="form-stack"><label><span class="field-label">Output format</span><select class="form-control" id="metadata-format"><option value="image/png">PNG · transparency</option><option value="image/webp">WebP · smaller</option><option value="image/jpeg">JPEG · photos</option></select></label><label id="metadata-quality-wrap" hidden><span class="field-label">Quality</span><span class="range-row"><input id="metadata-quality" type="range" min="60" max="100" value="92" /><span class="range-value" id="metadata-quality-value">92%</span></span></label><button class="button button-dark" id="metadata-run" disabled>Remove metadata</button><p class="notice" id="metadata-notice" role="status">Choose an image to begin.</p><div class="result-box" id="metadata-result" hidden></div><div class="info-callout">Metadata is removed by decoding and re-encoding pixels. Original bytes and color profiles are not retained.</div></div></section></div>',
     password: '<div class="workbench-grid"><section class="panel"><div class="panel-heading"><h2>Choose what to include</h2><span class="step-label">RANDOM</span></div><div class="form-stack"><label><span class="field-label">Length</span><input class="form-control" id="password-length" type="number" min="8" max="128" value="20" /></label><label class="inline-field"><input id="password-lower" type="checkbox" checked /> Lowercase</label><label class="inline-field"><input id="password-upper" type="checkbox" checked /> Uppercase</label><label class="inline-field"><input id="password-numbers" type="checkbox" checked /> Numbers</label><label class="inline-field"><input id="password-symbols" type="checkbox" checked /> Symbols</label><label class="inline-field"><input id="password-avoid" type="checkbox" checked /> Skip lookalike characters</label><div class="form-actions"><button class="button button-dark" id="password-run">Generate password</button><button class="button button-light" id="password-copy" disabled>Copy</button></div><p class="notice" id="password-notice" role="status">Generated locally with cryptographic randomness.</p></div></section><section class="panel"><div class="panel-heading"><h2>Your password</h2><span class="step-label">THIS DEVICE</span></div><textarea class="utility-textarea compact-textarea mono-output" id="password-output" readonly></textarea><div class="metric-result" id="password-strength"></div><div class="info-callout">This tool does not save or send generated passwords. Store it in your password manager.</div></section></div>',
+    codec: '<div class="workbench-grid"><section class="panel"><div class="panel-heading"><h2>Text to convert</h2><span class="step-label">LOCAL TEXT</span></div><label><span class="field-label">Format</span><select class="form-control" id="codec-format"><option value="url">URL component</option><option value="base64">Base64 (UTF-8)</option><option value="html">HTML entities</option></select></label><label class="field-label" for="codec-input">Input</label><textarea class="utility-textarea compact-textarea" id="codec-input" placeholder="Paste text here…"></textarea><div class="form-actions"><button class="button button-dark" id="codec-encode">Encode</button><button class="button button-light" id="codec-decode">Decode</button></div><p class="notice" id="codec-notice" role="status">Unicode text is supported.</p></section><section class="panel"><div class="panel-heading"><h2>Result</h2><span class="step-label">OUTPUT</span></div><textarea class="utility-textarea" id="codec-output" spellcheck="false" placeholder="The converted text appears here…"></textarea><div class="form-actions"><button class="button button-dark" id="codec-copy">Copy result</button></div></section></div>',
+    dates: '<div class="workbench-grid"><section class="panel"><div class="panel-heading"><h2>Days between dates</h2><span class="step-label">DATE DIFFERENCE</span></div><div class="form-stack"><label><span class="field-label">Start date</span><input class="form-control" id="date-start" type="date" /></label><label><span class="field-label">End date</span><input class="form-control" id="date-end" type="date" /></label><div class="metric-result" id="date-difference">Choose both dates to see the difference.</div></div></section><section class="panel"><div class="panel-heading"><h2>Add or subtract days</h2><span class="step-label">DATE SHIFT</span></div><div class="form-stack"><label><span class="field-label">Starting date</span><input class="form-control" id="date-shift-start" type="date" /></label><label><span class="field-label">Number of days</span><input class="form-control" id="date-shift-days" type="number" step="1" value="30" /></label><div class="field-row"><button class="button button-dark" id="date-add">Add days</button><button class="button button-light" id="date-subtract">Subtract days</button></div><div class="metric-result" id="date-shift-result">Choose a date to calculate.</div></div></section></div>',
+    uuid: '<div class="workbench-grid"><section class="panel"><div class="panel-heading"><h2>Set the batch size</h2><span class="step-label">UUID VERSION 4</span></div><div class="form-stack"><label><span class="field-label">How many IDs?</span><input class="form-control" id="uuid-count" type="number" min="1" max="100" value="5" /></label><label class="inline-field"><input id="uuid-uppercase" type="checkbox" /> Uppercase letters</label><div class="form-actions"><button class="button button-dark" id="uuid-run">Generate IDs</button><button class="button button-light" id="uuid-download">Download .txt</button></div><p class="notice" id="uuid-notice" role="status">Generated on this device with Web Crypto.</p></div></section><section class="panel"><div class="panel-heading"><h2>Random IDs</h2><span class="step-label">COPY OR SAVE</span></div><textarea class="utility-textarea mono-output" id="uuid-output" readonly placeholder="Your IDs appear here…"></textarea><div class="form-actions"><button class="button button-dark" id="uuid-copy">Copy all</button></div></section></div>',
+    palette: '<div class="workbench-grid"><section class="panel"><div class="panel-heading"><h2>Choose an image</h2><span class="step-label">ON-DEVICE ANALYSIS</span></div><label class="dropzone" id="palette-drop"><input id="palette-file" type="file" accept="image/*" /><span class="drop-icon"><span data-lucide="image"></span></span><strong>Choose an image</strong><small>Colors are sampled from a small preview. Your file stays in this tab.</small></label><p class="notice" id="palette-notice" role="status">PNG, JPEG, WebP, and other browser-supported images work.</p></section><section class="panel"><div class="panel-heading"><h2>Palette</h2><span class="step-label">CLICK A SWATCH TO COPY</span></div><div class="palette-grid" id="palette-output"><div class="empty-list">Your image colors will appear here.</div></div></section></div>',
+    pdfstamp: '<div class="workbench-grid"><section class="panel"><div class="panel-heading"><h2>Choose a PDF</h2><span class="step-label">SOURCE</span></div><label class="dropzone" id="pdfstamp-drop"><input id="pdfstamp-file" type="file" accept=".pdf,application/pdf" /><span class="drop-icon"><span data-lucide="upload"></span></span><strong>Choose a PDF to mark</strong><small>A new copy is created. Your original is not changed.</small></label><div class="file-chip" id="pdfstamp-chip"></div><label class="inline-field"><input id="pdfstamp-numbers" type="checkbox" checked /> Add page numbers</label><label><span class="field-label">Watermark text (optional)</span><input class="form-control" id="pdfstamp-watermark" maxlength="80" placeholder="DRAFT, CONFIDENTIAL…" /></label><label><span class="field-label">Watermark strength</span><span class="range-row"><input id="pdfstamp-opacity" type="range" min="5" max="30" value="12" /><span class="range-value" id="pdfstamp-opacity-value">12%</span></span></label><button class="button button-dark" id="pdfstamp-run" disabled>Create marked copy</button><p class="notice" id="pdfstamp-notice" role="status">Choose a PDF. Pages are numbered at the bottom center.</p><div class="result-box" id="pdfstamp-result" hidden></div></section><section class="panel"><div class="panel-heading"><h2>What gets added</h2><span class="step-label">SIMPLE FOOTER</span></div><div class="info-callout">Page numbers use the format “page / total”. Watermarks are centered in light gray. The output is a standard PDF copy that you can keep or discard.</div></section></div>',
   };
 
   window.TOOLISH_EXTRA_INFO = info;
@@ -676,11 +691,150 @@
     generate();
   }
 
+  function initCodec() {
+    const input = $("#codec-input"), output = $("#codec-output"), status = $("#codec-notice");
+    const encodeBase64 = (value) => {
+      const bytes = new TextEncoder().encode(value); let binary = "";
+      for (let offset = 0; offset < bytes.length; offset += 0x8000) binary += String.fromCharCode(...bytes.subarray(offset, offset + 0x8000));
+      return btoa(binary);
+    };
+    const decodeBase64 = (value) => {
+      const binary = atob(value.trim()), bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
+      return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+    };
+    const encodeHtml = (value) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\"/g, "&quot;").replace(/'/g, "&#39;");
+    const decodeHtml = (value) => value.replace(/&(#x[\da-f]{1,6}|#\d{1,7}|amp|lt|gt|quot|apos|nbsp);/gi, (entity, code) => {
+      if (code[0] === "#") { const number = code[1].toLowerCase() === "x" ? parseInt(code.slice(2), 16) : Number(code.slice(1)); return number > 0 && number <= 0x10ffff && !(number >= 0xd800 && number <= 0xdfff) ? String.fromCodePoint(number) : entity; }
+      return ({ amp: "&", lt: "<", gt: ">", quot: "\"", apos: "'", nbsp: "\u00a0" })[code.toLowerCase()] ?? entity;
+    });
+    const convert = (direction) => {
+      try {
+        const format = $("#codec-format").value, value = input.value;
+        output.value = format === "url" ? direction === "encode" ? encodeURIComponent(value) : decodeURIComponent(value)
+          : format === "base64" ? direction === "encode" ? encodeBase64(value) : decodeBase64(value)
+          : direction === "encode" ? encodeHtml(value) : decodeHtml(value);
+        notice(status, direction === "encode" ? "Text encoded." : "Text decoded.", "success");
+      } catch { notice(status, "That input is not valid for this format.", "error"); }
+    };
+    $("#codec-encode").addEventListener("click", () => convert("encode"));
+    $("#codec-decode").addEventListener("click", () => convert("decode"));
+    $("#codec-copy").addEventListener("click", async () => { if (!await copyText(output.value)) { output.focus(); output.select(); notice(status, "Select the result and copy it with your keyboard."); } });
+  }
+
+  function initDates() {
+    const start = $("#date-start"), end = $("#date-end"), difference = $("#date-difference");
+    const parse = (value) => value ? new Date(value + "T00:00:00Z") : null;
+    const format = (date) => new Intl.DateTimeFormat(undefined, { dateStyle: "full", timeZone: "UTC" }).format(date);
+    const updateDifference = () => {
+      const first = parse(start.value), second = parse(end.value);
+      if (!first || !second) { difference.textContent = "Choose both dates to see the difference."; return; }
+      const days = Math.round((second - first) / 86400000), abs = Math.abs(days);
+      difference.textContent = days === 0 ? "Same day · 0 days apart" : `${abs.toLocaleString()} ${abs === 1 ? "day" : "days"} ${days > 0 ? "from start to end" : "from end to start"}`;
+    };
+    start.addEventListener("input", updateDifference); end.addEventListener("input", updateDifference);
+    const shift = (sign) => {
+      const base = parse($("#date-shift-start").value), amount = Number($("#date-shift-days").value);
+      if (!base || !Number.isSafeInteger(amount) || amount < 0 || amount > 1000000) { $("#date-shift-result").textContent = "Choose a date and a whole number of days from 0 to 1,000,000."; return; }
+      base.setUTCDate(base.getUTCDate() + sign * amount);
+      $("#date-shift-result").textContent = format(base) + " · " + base.toISOString().slice(0, 10);
+    };
+    $("#date-add").addEventListener("click", () => shift(1)); $("#date-subtract").addEventListener("click", () => shift(-1));
+  }
+
+  function initUuid() {
+    const output = $("#uuid-output"), status = $("#uuid-notice");
+    const makeUuid = () => {
+      const bytes = new Uint8Array(16); crypto.getRandomValues(bytes); bytes[6] = (bytes[6] & 0x0f) | 0x40; bytes[8] = (bytes[8] & 0x3f) | 0x80;
+      const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+      return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+    };
+    const generate = () => {
+      const count = Number($("#uuid-count").value);
+      if (!Number.isInteger(count) || count < 1 || count > 100) { notice(status, "Choose a whole number from 1 to 100.", "error"); return; }
+      const values = Array.from({ length: count }, makeUuid); output.value = $("#uuid-uppercase").checked ? values.map((value) => value.toUpperCase()).join("\n") : values.join("\n");
+      notice(status, `${count} random version 4 ${count === 1 ? "ID" : "IDs"} generated.`, "success");
+    };
+    $("#uuid-run").addEventListener("click", generate);
+    $("#uuid-download").addEventListener("click", () => { if (!output.value) generate(); if (output.value) saveBlob(new Blob([output.value + "\n"], { type: "text/plain;charset=utf-8" }), "toolish-uuids.txt"); });
+    $("#uuid-copy").addEventListener("click", async () => { if (!output.value) generate(); if (output.value && !await copyText(output.value)) { output.focus(); output.select(); notice(status, "Select the IDs and copy them with your keyboard."); } });
+    generate();
+  }
+
+  function initPalette() {
+    const output = $("#palette-output"), status = $("#palette-notice");
+    if (typeof wireDropzone !== "function") return;
+    wireDropzone($("#palette-file"), $("#palette-drop"), async (files) => {
+      const file = files[0]; if (!file) return;
+      if (!file.type.startsWith("image/")) return notice(status, "Choose an image file.", "error");
+      const url = URL.createObjectURL(file), image = new Image();
+      try {
+        image.src = url; await image.decode();
+        const scale = Math.min(1, 128 / Math.max(image.naturalWidth, image.naturalHeight));
+        const canvas = document.createElement("canvas"); canvas.width = Math.max(1, Math.round(image.naturalWidth * scale)); canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+        const context = canvas.getContext("2d", { willReadFrequently: true }); context.drawImage(image, 0, 0, canvas.width, canvas.height);
+        const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data, groups = new Map();
+        for (let index = 0; index < pixels.length; index += 4) {
+          if (pixels[index + 3] < 128) continue;
+          const rgb = [pixels[index], pixels[index + 1], pixels[index + 2]], key = rgb.map((part) => Math.floor(part / 32)).join(":");
+          const group = groups.get(key) || { count: 0, sum: [0, 0, 0] }; group.count++;
+          for (let channel = 0; channel < 3; channel++) group.sum[channel] += rgb[channel]; groups.set(key, group);
+        }
+        const colors = [...groups.values()].sort((a, b) => b.count - a.count).slice(0, 8).map((group) => group.sum.map((sum) => Math.round(sum / group.count)).map((part) => part.toString(16).padStart(2, "0")).join("").toUpperCase());
+        output.replaceChildren();
+        colors.forEach((hex) => {
+          const color = "#" + hex, button = document.createElement("button"); button.type = "button"; button.className = "palette-swatch"; button.style.setProperty("--swatch", color); button.setAttribute("aria-label", "Copy " + color);
+          const code = document.createElement("span"); code.className = "palette-code"; code.textContent = color; button.append(code);
+          button.addEventListener("click", async () => { if (await copyText(color)) notice(status, `${color} copied.`, "success"); else notice(status, color + " · select and copy this value."); }); output.append(button);
+        });
+        notice(status, `${colors.length} representative colors sampled from ${file.name}.`, "success");
+      } catch { notice(status, "The browser could not read that image.", "error"); }
+      finally { URL.revokeObjectURL(url); }
+    });
+  }
+
+  function initPdfStamp() {
+    let file = null; const status = $("#pdfstamp-notice"), run = $("#pdfstamp-run");
+    if (typeof wireDropzone !== "function") return;
+    wireDropzone($("#pdfstamp-file"), $("#pdfstamp-drop"), (files) => {
+      file = files[0] || null; $("#pdfstamp-chip").textContent = file ? `${file.name} · ${bytesLabel(file.size)}` : "";
+      run.disabled = !file; notice(status, file ? "Ready. Choose whether to add page numbers, a watermark, or both." : "Choose a PDF.");
+    });
+    const opacity = $("#pdfstamp-opacity"), opacityValue = $("#pdfstamp-opacity-value");
+    opacity.addEventListener("input", () => { opacityValue.textContent = opacity.value + "%"; });
+    run.addEventListener("click", async () => {
+      if (!file) return;
+      const watermark = $("#pdfstamp-watermark").value.trim(), numbers = $("#pdfstamp-numbers").checked;
+      if (!numbers && !watermark) return notice(status, "Select page numbers or enter watermark text.", "error");
+      if (file.size > 150 * 1024 * 1024) return notice(status, "Choose a PDF smaller than 150 MB.", "error");
+      try {
+        run.disabled = true; notice(status, "Adding marks to the PDF…");
+        const document = await PDFLib.PDFDocument.load(await file.arrayBuffer()), pages = document.getPages();
+        const font = await document.embedFont(PDFLib.StandardFonts.Helvetica), gray = PDFLib.rgb(0.38, 0.39, 0.42);
+        pages.forEach((page, index) => {
+          const { width, height } = page.getSize();
+          if (numbers) {
+            const label = `${index + 1} / ${pages.length}`, size = 9, textWidth = font.widthOfTextAtSize(label, size);
+            page.drawText(label, { x: Math.max(18, (width - textWidth) / 2), y: 18, size, font, color: gray });
+          }
+          if (watermark) {
+            const size = Math.min(30, Math.max(18, width / 18)), textWidth = font.widthOfTextAtSize(watermark, size);
+            page.drawText(watermark, { x: Math.max(12, (width - textWidth) / 2), y: height / 2, size, font, color: gray, opacity: Number(opacity.value) / 100 });
+          }
+        });
+        const bytes = await document.save(), blob = new Blob([bytes], { type: "application/pdf" });
+        const output = $("#pdfstamp-result"); makeResult(output, blob, baseName(file.name) + "-marked.pdf", `${pages.length} ${pages.length === 1 ? "page" : "pages"}`);
+        notice(status, "Marked PDF is ready to download.", "success");
+      } catch (error) { notice(status, error.message || "Could not mark that PDF.", "error"); }
+      finally { run.disabled = !file; }
+    });
+  }
+
   const initializers = {
     cleanup: initCleanup, compare: initCompare, markdown: initMarkdown, json: initJson,
     csv: initCsv, archive: initArchive, rename: initRename, inspect: initInspect,
     checksum: initChecksum, qr: initQr, converter: initConverter, calculator: initCalculator,
     color: initColor, audio: initAudio, metadata: initMetadata, password: initPassword,
+    codec: initCodec, dates: initDates, uuid: initUuid, palette: initPalette, pdfstamp: initPdfStamp,
   };
   window.initToolishExtraTool = function (name) {
     if (!initializers[name]) return false;
