@@ -1,6 +1,6 @@
 # Toolish
 
-Toolish is a static, light, Apple-inspired toolbox for small everyday jobs. It runs in a browser, keeps selected files on the device, and can be hosted on GitHub Pages or another static host. It has no account, app server, runtime CDN, or API dependency.
+Toolish is a static, Apple-inspired toolbox for small everyday jobs. It follows the device's light or dark appearance automatically. It runs in a browser, keeps selected files on the device, and can be hosted on GitHub Pages or another static host. It has no account, app server, runtime CDN, or API dependency.
 
 ## Tools
 

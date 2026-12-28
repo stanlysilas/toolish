@@ -1,4 +1,4 @@
-const CACHE_NAME = "toolish-static-v17";
+const CACHE_NAME = "toolish-static-v18";
 const APP_FILES = [
   "./",
   "./index.html",
@@ -49,7 +49,7 @@ const encodedAssets = new Map([
 const decodedAssets = new Map();
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_FILES)));
+  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_FILES.map((path) => new Request(new URL(path, self.registration.scope), { cache: "reload" })))));
   self.skipWaiting();
 });
 
@@ -83,7 +83,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
   event.respondWith(
-    caches.match(request).then((cached) => {
+      caches.match(request, { ignoreSearch: true }).then((cached) => {
       if (cached) return cached;
       return fetch(request).then((response) => {
         if (response.ok) {

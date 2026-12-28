@@ -1085,7 +1085,8 @@ if (TOOL_INFO[location.hash.slice(1)]) showTool(location.hash.slice(1));
 
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
   const installOfflineCache = () => {
-    navigator.serviceWorker.register(new URL("service-worker.js", document.baseURI), { scope: "./" })
+    navigator.serviceWorker.register(new URL("service-worker.js?v=18", document.baseURI), { scope: "./", updateViaCache: "none" })
+      .then((registration) => registration.update().catch(() => {}))
       .then(() => navigator.serviceWorker.ready)
       .then(() => {
         offlineCacheReady = true;
