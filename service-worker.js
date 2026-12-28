@@ -38,13 +38,13 @@ const APP_FILES = [
   "./vendor/qrcode-generator.js",
   "./vendor/mediapipe/vision_bundle.mjs",
   "./vendor/mediapipe/wasm/vision_wasm_internal.js",
-  "./vendor/mediapipe/wasm/vision_wasm_internal.wasm.b64",
-  "./vendor/mediapipe/models/selfie_multiclass_256x256.tflite.b64",
+  ...Array.from({ length: 5 }, (_, index) => `./vendor/mediapipe/wasm/vision_wasm_internal.wasm.b64.${String(index + 1).padStart(3, "0")}`),
+  ...Array.from({ length: 6 }, (_, index) => `./vendor/mediapipe/models/selfie_multiclass_256x256.tflite.b64.${String(index + 1).padStart(3, "0")}`),
 ];
 
 const encodedAssets = new Map([
-  ["vision_wasm_internal.wasm", ["./vendor/mediapipe/wasm/vision_wasm_internal.wasm.b64", "application/wasm"]],
-  ["selfie_multiclass_256x256.tflite", ["./vendor/mediapipe/models/selfie_multiclass_256x256.tflite.b64", "application/octet-stream"]],
+  ["vision_wasm_internal.wasm", [5, "./vendor/mediapipe/wasm/vision_wasm_internal.wasm.b64", "application/wasm"]],
+  ["selfie_multiclass_256x256.tflite", [6, "./vendor/mediapipe/models/selfie_multiclass_256x256.tflite.b64", "application/octet-stream"]],
 ]);
 const decodedAssets = new Map();
 
@@ -67,11 +67,15 @@ self.addEventListener("fetch", (event) => {
   if (encodedAssets.has(assetName)) {
     event.respondWith((async () => {
       if (decodedAssets.has(assetName)) return decodedAssets.get(assetName).clone();
-      const [path, contentType] = encodedAssets.get(assetName);
-      const encodedUrl = new URL(path, self.location.href).href;
-      const encoded = await caches.match(encodedUrl) || await fetch(encodedUrl);
-      if (!encoded.ok) return encoded;
-      const binary = Uint8Array.from(atob((await encoded.text()).trim()), (character) => character.charCodeAt(0));
+      const [partCount, pathPrefix, contentType] = encodedAssets.get(assetName);
+      const encodedParts = await Promise.all(Array.from({ length: partCount }, async (_, index) => {
+        const path = `${pathPrefix}.${String(index + 1).padStart(3, "0")}`;
+        const encodedUrl = new URL(path, self.location.href).href;
+        const response = await caches.match(encodedUrl) || await fetch(encodedUrl);
+        if (!response.ok) throw new Error(`Could not load bundled asset part ${index + 1}`);
+        return response.text();
+      }));
+      const binary = Uint8Array.from(atob(encodedParts.join("").trim()), (character) => character.charCodeAt(0));
       const response = new Response(binary, { headers: { "Content-Type": contentType } });
       decodedAssets.set(assetName, response.clone());
       return response;
