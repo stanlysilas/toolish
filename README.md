@@ -48,7 +48,7 @@ Toolish is a static, light, Apple-inspired toolbox for small everyday jobs. It r
 
 ## Local and offline use
 
-The tools process files in the browser. They do not upload files. The background removal model and helper libraries are stored in `vendor/`; they are not fetched from a CDN at runtime.
+The tools process files in the browser. They do not upload files. The background removal model and helper libraries are stored in `vendor/`; they are not fetched from a CDN at runtime. The model and its WASM helper are stored as base64 text for GitHub's text-file publishing connector; the service worker decodes them locally when the cutout tool needs them.
 
 Open the site through HTTPS or `localhost` so the service worker can cache it. On the first visit, the browser downloads the app, libraries, and portrait model. After that cache completes, the site shell and bundled tools can load offline. Browser storage can be cleared by the browser or device, so an offline copy is not permanent storage.
 

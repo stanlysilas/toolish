@@ -1,4 +1,4 @@
-const CACHE_NAME = "toolish-static-v15";
+const CACHE_NAME = "toolish-static-v16";
 const APP_FILES = [
   "./",
   "./index.html",
@@ -38,9 +38,15 @@ const APP_FILES = [
   "./vendor/qrcode-generator.js",
   "./vendor/mediapipe/vision_bundle.mjs",
   "./vendor/mediapipe/wasm/vision_wasm_internal.js",
-  "./vendor/mediapipe/wasm/vision_wasm_internal.wasm",
-  "./vendor/mediapipe/models/selfie_multiclass_256x256.tflite",
+  "./vendor/mediapipe/wasm/vision_wasm_internal.wasm.b64",
+  "./vendor/mediapipe/models/selfie_multiclass_256x256.tflite.b64",
 ];
+
+const encodedAssets = new Map([
+  ["vision_wasm_internal.wasm", ["./vendor/mediapipe/wasm/vision_wasm_internal.wasm.b64", "application/wasm"]],
+  ["selfie_multiclass_256x256.tflite", ["./vendor/mediapipe/models/selfie_multiclass_256x256.tflite.b64", "application/octet-stream"]],
+]);
+const decodedAssets = new Map();
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_FILES)));
@@ -57,6 +63,21 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
+  const assetName = new URL(request.url).pathname.split("/").pop();
+  if (encodedAssets.has(assetName)) {
+    event.respondWith((async () => {
+      if (decodedAssets.has(assetName)) return decodedAssets.get(assetName).clone();
+      const [path, contentType] = encodedAssets.get(assetName);
+      const encodedUrl = new URL(path, self.location.href).href;
+      const encoded = await caches.match(encodedUrl) || await fetch(encodedUrl);
+      if (!encoded.ok) return encoded;
+      const binary = Uint8Array.from(atob((await encoded.text()).trim()), (character) => character.charCodeAt(0));
+      const response = new Response(binary, { headers: { "Content-Type": contentType } });
+      decodedAssets.set(assetName, response.clone());
+      return response;
+    })());
+    return;
+  }
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;
