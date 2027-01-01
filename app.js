@@ -12,6 +12,7 @@ const TOOL_INFO = {
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const pdf = () => window.PDFLib?.PDFDocument;
+const maxPdfBytes = 250 * 1024 * 1024;
 let toastTimer;
 let imageSegmenterPromise;
 let offlineCacheReady = false;
@@ -50,7 +51,13 @@ function setNotice(node, message, tone = "") {
   node.className = `notice ${tone}`.trim();
 }
 
+function releaseBlobLinks(root) {
+  if (!root) return;
+  root.querySelectorAll('a[href^="blob:"]').forEach((link) => URL.revokeObjectURL(link.href));
+}
+
 function makeResult(box, blob, filename, detail) {
+  releaseBlobLinks(box);
   const url = URL.createObjectURL(blob);
   box.replaceChildren();
   box.hidden = false;
@@ -243,6 +250,7 @@ function templateFor(tool) {
 }
 
 function showHome() {
+  if (!$("[data-view='tool']").hidden) releaseBlobLinks($("#tool-body"));
   $("[data-view='home']").hidden = false;
   $("[data-view='tool']").hidden = true;
   history.replaceState(null, "", location.pathname + location.search + "#home");
@@ -254,11 +262,13 @@ function showTool(tool) {
   if (!info) return;
   $("[data-view='home']").hidden = true;
   $("[data-view='tool']").hidden = false;
+  releaseBlobLinks($("#tool-body"));
   $("#tool-kicker").textContent = info.kicker;
   $("#tool-title").textContent = info.title;
   $("#tool-description").textContent = info.description;
   $("#tool-body").innerHTML = templateFor(tool);
   decorateLucideIcons($("#tool-body"));
+  nameUnlabeledTextareas($("#tool-body"), info.title);
   history.replaceState(null, "", `${location.pathname}${location.search}#${tool}`);
   window.scrollTo({ top: 0, behavior: "smooth" });
   initTool(tool);
@@ -275,6 +285,15 @@ function syncRangeControl(range) {
 
 function syncRangeControls(root = document) {
   root.querySelectorAll('input[type="range"]').forEach(syncRangeControl);
+}
+
+function nameUnlabeledTextareas(root, title) {
+  root.querySelectorAll("textarea").forEach((textarea) => {
+    if (textarea.labels?.length || textarea.hasAttribute("aria-label") || textarea.hasAttribute("aria-labelledby")) return;
+    const heading = textarea.closest(".panel")?.querySelector(".panel-heading h2")?.textContent.trim() || title;
+    const output = textarea.readOnly || /(?:output|result)$/.test(textarea.id);
+    textarea.setAttribute("aria-label", `${heading} ${output ? "result" : "input"}`);
+  });
 }
 
 function wireDropzone(input, zone, onFiles) {
@@ -362,9 +381,11 @@ function initImageTool() {
 
   const load = async (files) => {
     const file = files[0];
+    if (!file) return;
     try {
-      if (bitmap) bitmap.close();
-      bitmap = await decodeImage(file);
+      const nextBitmap = await decodeImage(file);
+      bitmap?.close();
+      bitmap = nextBitmap;
       sourceFile = file;
       aspect = bitmap.width / bitmap.height;
       canvas.width = bitmap.width;
@@ -377,11 +398,12 @@ function initImageTool() {
       widthInput.value = bitmap.width;
       heightInput.value = bitmap.height;
       scale.value = "1";
+      releaseBlobLinks(result);
       result.hidden = true;
       processButton.disabled = false;
       setNotice(notice, "Ready. Change the size or format, then make your copy.");
     } catch (error) {
-      setNotice(notice, error.message, "error");
+      setNotice(notice, bitmap ? `${error.message} Your previous image is still loaded.` : error.message, "error");
     }
   };
   wireDropzone(fileInput, $("#image-drop"), load);
@@ -456,11 +478,12 @@ function initCompressionTool() {
       canvas.hidden = false;
       $("#compress-preview-empty").hidden = true;
       $("#compress-chip").textContent = `${file.name} · ${bitmap.width} × ${bitmap.height} · ${prettySize(file.size)}`;
+      releaseBlobLinks(result);
       result.hidden = true;
       run.disabled = false;
       setNotice(notice, "Ready. Pick a format and quality, then compress a copy.");
     } catch (error) {
-      setNotice(notice, error.message || "Could not open this image.", "error");
+      setNotice(notice, bitmap ? `${error.message || "Could not open this image."} The previous image is still selected.` : error.message || "Could not open this image.", "error");
     }
   };
   wireDropzone(fileInput, $("#compress-drop"), load);
@@ -538,6 +561,7 @@ function initRotateTool() {
     $("#rotate-status").textContent = pieces.length ? pieces.join(" · ") : "No changes yet";
     flip.setAttribute("aria-pressed", String(flipX));
     reset.disabled = rotation === 0 && !flipX;
+    releaseBlobLinks(result);
     result.hidden = true;
   };
 
@@ -556,7 +580,7 @@ function initRotateTool() {
       render();
       setNotice(notice, "Ready. Adjust the image, then save a PNG copy.");
     } catch (error) {
-      setNotice(notice, error.message || "Could not open this image.", "error");
+      setNotice(notice, bitmap ? `${error.message || "Could not open this image."} The previous image is still selected.` : error.message || "Could not open this image.", "error");
     }
   };
   wireDropzone(fileInput, $("#rotate-drop"), load);
@@ -654,9 +678,10 @@ function initBackgroundTool() {
       processButton.disabled = false;
       resetButton.disabled = false;
       result.hidden = true;
+      releaseBlobLinks(result);
       setNotice(notice, "Ready. Remove the background to create a transparent PNG.");
     } catch (error) {
-      setNotice(notice, error.message || "Could not open this image.", "error");
+      setNotice(notice, bitmap ? `${error.message || "Could not open this image."} The previous image is still selected.` : error.message || "Could not open this image.", "error");
     }
   };
   wireDropzone(input, $("#bg-drop"), load);
@@ -665,6 +690,7 @@ function initBackgroundTool() {
     if (!bitmap) return;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(bitmap, 0, 0);
+    releaseBlobLinks(result);
     result.hidden = true;
     processButton.disabled = false;
     setNotice(notice, "Original image restored. Adjust the edge controls or run the cutout again.");
@@ -761,12 +787,12 @@ function initBackgroundTool() {
   });
 }
 
-function renderPdfList(files, list, onMove) {
+function renderPdfList(files, list, onMove, onRemove) {
   list.replaceChildren();
   if (!files.length) {
     const empty = document.createElement("div");
     empty.className = "empty-list";
-    empty.textContent = "Your files will appear here. Use the arrows to change their order.";
+    empty.textContent = "Your files will appear here. Use the arrows to reorder or remove a file.";
     list.append(empty);
     return;
   }
@@ -794,6 +820,15 @@ function renderPdfList(files, list, onMove) {
     down.disabled = index === files.length - 1;
     down.addEventListener("click", () => onMove(index, 1));
     row.append(name, meta, up, down);
+    if (onRemove) {
+      const remove = document.createElement("button");
+      remove.className = "mini-button";
+      remove.type = "button";
+      remove.setAttribute("aria-label", `Remove ${file.name}`);
+      remove.dataset.lucide = "x";
+      remove.addEventListener("click", () => onRemove(index));
+      row.append(remove);
+    }
     list.append(row);
   });
   decorateLucideIcons(list);
@@ -810,8 +845,9 @@ function initMergeTool() {
     renderPdfList(files, list, (index, delta) => {
       const next = index + delta;
       [files[index], files[next]] = [files[next], files[index]];
+      releaseBlobLinks(result); result.hidden = true;
       update();
-    });
+    }, (index) => { files.splice(index, 1); releaseBlobLinks(result); result.hidden = true; update(); });
     run.disabled = files.length < 2;
     setNotice(notice, files.length < 2 ? "Add at least two PDF files." : `${files.length} PDFs ready in this order.`);
   };
@@ -819,6 +855,7 @@ function initMergeTool() {
     const pdfs = incoming.filter((file) => file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf"));
     if (!pdfs.length) { setNotice(notice, "Choose PDF files to merge.", "error"); return; }
     files = [...files, ...pdfs];
+    releaseBlobLinks(result);
     result.hidden = true;
     update();
   });
@@ -831,10 +868,11 @@ function initMergeTool() {
     run.disabled = true;
     setNotice(notice, "Combining pages on this device…");
     try {
+      const totalBytes = files.reduce((sum, file) => sum + file.size, 0);
+      if (totalBytes > maxPdfBytes) throw new Error("These PDFs exceed the 250 MB combined browser memory limit.");
       const output = await pdf().create();
       let pageTotal = 0;
       for (const file of files) {
-        if (file.size > 300 * 1024 * 1024) throw new Error(`${file.name} is over 300 MB. Try a smaller file.`);
         const source = await pdf().load(await file.arrayBuffer(), { updateMetadata: false });
         const pages = await output.copyPages(source, source.getPageIndices());
         pages.forEach((page) => output.addPage(page));
@@ -877,7 +915,14 @@ function initSplitTool() {
   wireDropzone(input, $("#split-drop"), async (incoming) => {
     const candidate = incoming.find((item) => item.type === "application/pdf" || item.name.toLowerCase().endsWith(".pdf"));
     if (!candidate) { setNotice(notice, "Choose one PDF file.", "error"); return; }
+    releaseBlobLinks(results);
+    results.replaceChildren();
+    results.hidden = true;
+    file = null;
+    pageCount = 0;
+    run.disabled = true;
     try {
+      if (candidate.size > maxPdfBytes) throw new Error("This PDF exceeds the 250 MB browser memory limit.");
       setNotice(notice, "Reading page count…");
       const source = await pdf().load(await candidate.arrayBuffer(), { updateMetadata: false });
       file = candidate;
@@ -892,6 +937,7 @@ function initSplitTool() {
   run.addEventListener("click", async () => {
     if (!file || !pdf()) return;
     run.disabled = true;
+    releaseBlobLinks(results);
     results.replaceChildren();
     results.hidden = false;
     setNotice(notice, "Extracting pages on this device…");
@@ -935,8 +981,9 @@ function initImagePdfTool() {
     renderPdfList(files, list, (index, delta) => {
       const next = index + delta;
       [files[index], files[next]] = [files[next], files[index]];
+      releaseBlobLinks(result); result.hidden = true;
       update();
-    });
+    }, (index) => { files.splice(index, 1); releaseBlobLinks(result); result.hidden = true; update(); });
     run.disabled = files.length === 0;
     setNotice(notice, files.length ? `${files.length} image${files.length === 1 ? "" : "s"} ready in this page order.` : "Add at least one image.");
   };
@@ -944,6 +991,7 @@ function initImagePdfTool() {
     const images = incoming.filter((file) => file.type.startsWith("image/"));
     if (!images.length) { setNotice(notice, "Choose images your browser can open.", "error"); return; }
     files = [...files, ...images];
+    releaseBlobLinks(result);
     result.hidden = true;
     update();
   });
@@ -953,10 +1001,15 @@ function initImagePdfTool() {
     run.disabled = true;
     setNotice(notice, "Building pages on this device…");
     try {
+      const totalBytes = files.reduce((sum, file) => sum + file.size, 0);
+      if (totalBytes > maxPdfBytes) throw new Error("These images exceed the 250 MB combined browser memory limit.");
       const output = await pdf().create();
       const sizeChoice = $("#imagepdf-size").value;
+      let totalPixels = 0;
       for (const file of files) {
         const bitmap = await decodeImage(file);
+        totalPixels += bitmap.width * bitmap.height;
+        if (totalPixels > 60_000_000) { bitmap.close(); throw new Error("These images exceed the 60 million pixel combined browser limit. Choose fewer or smaller images."); }
         const imageCanvas = document.createElement("canvas");
         imageCanvas.width = bitmap.width;
         imageCanvas.height = bitmap.height;
@@ -1085,7 +1138,7 @@ if (TOOL_INFO[location.hash.slice(1)]) showTool(location.hash.slice(1));
 
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
   const installOfflineCache = () => {
-    navigator.serviceWorker.register(new URL("service-worker.js?v=18", document.baseURI), { scope: "./", updateViaCache: "none" })
+    navigator.serviceWorker.register(new URL("service-worker.js?v=19", document.baseURI), { scope: "./", updateViaCache: "none" })
       .then((registration) => registration.update().catch(() => {}))
       .then(() => navigator.serviceWorker.ready)
       .then(() => {

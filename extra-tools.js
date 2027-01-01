@@ -47,11 +47,11 @@
     ["pdfstamp", "Number and mark PDF pages", "Add page numbers or a simple text watermark.", "pdf", "file-image", "PDF · PAGE TOOLS", "page numbers watermark footer mark document"],
   ];
   const templates = {
-    cleanup: '<div class="workbench-grid"><section class="panel"><div class="panel-heading"><h2>Text to tidy</h2><span class="step-label">INPUT</span></div><label class="field-label" for="clean-input">Paste or type text</label><textarea class="utility-textarea" id="clean-input" placeholder="Paste text here…"></textarea><div class="utility-actions"><button class="button button-light" data-clean="trim">Trim edges</button><button class="button button-light" data-clean="blank">Remove blank lines</button><button class="button button-light" data-clean="unique">Remove duplicates</button><button class="button button-light" data-clean="sort">Sort lines</button><button class="button button-light" data-clean="lower">lowercase</button><button class="button button-light" data-clean="upper">UPPERCASE</button><button class="button button-light" data-clean="title">Title Case</button></div><p class="notice" id="clean-stats" role="status"></p></section><section class="panel"><div class="panel-heading"><h2>Clean result</h2><span class="step-label">OUTPUT</span></div><textarea class="utility-textarea" id="clean-output" placeholder="Your cleaned text appears here…"></textarea><div class="form-actions"><button class="button button-dark" id="clean-copy">Copy result</button><button class="button button-quiet" id="clean-use">Use as input</button></div></section></div>',
+    cleanup: '<div class="workbench-grid"><section class="panel"><div class="panel-heading"><h2>Text to tidy</h2><span class="step-label">INPUT</span></div><label class="field-label" for="clean-input">Paste or type text</label><textarea class="utility-textarea" id="clean-input" placeholder="Paste text here…"></textarea><div class="utility-actions"><button class="button button-light" data-clean="trim">Trim edges</button><button class="button button-light" data-clean="blank">Remove blank lines</button><button class="button button-light" data-clean="unique">Remove duplicates</button><button class="button button-light" data-clean="sort">Sort lines</button><button class="button button-light" data-clean="lower">lowercase</button><button class="button button-light" data-clean="upper">UPPERCASE</button><button class="button button-light" data-clean="title">Title Case</button></div><p class="notice" id="clean-stats" role="status"></p></section><section class="panel"><div class="panel-heading"><h2>Clean result</h2><span class="step-label">OUTPUT</span></div><textarea class="utility-textarea" id="clean-output" aria-label="Cleaned text result" placeholder="Your cleaned text appears here…"></textarea><div class="form-actions"><button class="button button-dark" id="clean-copy">Copy result</button><button class="button button-quiet" id="clean-use">Use as input</button></div></section></div>',
     compare: '<div class="panel"><div class="panel-heading"><h2>Two versions</h2><span class="step-label">COMPARE LINES</span></div><div class="compare-grid"><label><span class="field-label">Original</span><textarea class="utility-textarea" id="compare-left" placeholder="Earlier text…"></textarea></label><label><span class="field-label">Updated</span><textarea class="utility-textarea" id="compare-right" placeholder="Newer text…"></textarea></label></div><div class="form-actions"><button class="button button-dark" id="compare-run">Compare text</button></div><p class="notice" id="compare-notice" role="status">Added lines are green; removed lines are red.</p><pre class="diff-output" id="compare-result" aria-live="polite"></pre></div>',
-    markdown: '<div class="workbench-grid"><section class="panel"><div class="panel-heading"><h2>Write Markdown</h2><span class="step-label">SOURCE</span></div><textarea class="utility-textarea" id="markdown-input" placeholder="# A title&#10;&#10;Write **bold text**, lists, links, and code."></textarea><p class="field-hint">Supports headings, lists, quotes, links, emphasis, and code fences.</p></section><section class="panel"><div class="panel-heading"><h2>Preview</h2><span class="step-label">LOCAL RENDER</span></div><article class="markdown-preview" id="markdown-preview"></article></section></div>',
-    json: '<div class="workbench-grid"><section class="panel"><div class="panel-heading"><h2>JSON input</h2><span class="step-label">PASTE OR TYPE</span></div><textarea class="utility-textarea" id="json-input" spellcheck="false" placeholder=\'{"name":"Toolish","private":true}\'></textarea><label><span class="field-label">Indent width</span><select class="form-control" id="json-indent"><option value="2">2 spaces</option><option value="4">4 spaces</option></select></label><div class="form-actions"><button class="button button-dark" data-json="format">Format</button><button class="button button-light" data-json="minify">Minify</button><button class="button button-light" data-json="validate">Validate</button></div><p class="notice" id="json-notice" role="status">Your data stays in this tab.</p></section><section class="panel"><div class="panel-heading"><h2>Result</h2><span class="step-label">OUTPUT</span></div><textarea class="utility-textarea" id="json-output" spellcheck="false"></textarea><div class="form-actions"><button class="button button-dark" id="json-copy">Copy result</button><button class="button button-quiet" id="json-download">Download JSON</button></div></section></div>',
-    csv: '<div class="panel"><div class="panel-heading"><h2>CSV or JSON input</h2><span class="step-label">DATA CONVERTER</span></div><textarea class="utility-textarea" id="csv-input" spellcheck="false" placeholder="name,city&#10;Ada,London&#10;Sam,Delhi"></textarea><div class="form-actions"><button class="button button-dark" data-csv="csv-json">CSV to JSON</button><button class="button button-light" data-csv="json-csv">JSON to CSV</button><button class="button button-light" data-csv="preview">Preview table</button></div><p class="notice" id="csv-notice" role="status">CSV uses the first row as column names.</p><div class="table-scroll" id="csv-table" hidden></div><label class="field-label" for="csv-output">Converted output</label><textarea class="utility-textarea compact-textarea" id="csv-output" spellcheck="false"></textarea><div class="form-actions"><button class="button button-dark" id="csv-copy">Copy output</button><button class="button button-quiet" id="csv-download">Download output</button></div></div>',
+    markdown: '<div class="workbench-grid"><section class="panel"><div class="panel-heading"><h2>Write Markdown</h2><span class="step-label">SOURCE</span></div><textarea class="utility-textarea" id="markdown-input" aria-label="Markdown source" placeholder="# A title&#10;&#10;Write **bold text**, lists, links, and code."></textarea><p class="field-hint">Supports headings, lists, quotes, links, emphasis, and code fences.</p></section><section class="panel"><div class="panel-heading"><h2>Preview</h2><span class="step-label">LOCAL RENDER</span></div><article class="markdown-preview" id="markdown-preview"></article></section></div>',
+    json: '<div class="workbench-grid"><section class="panel"><div class="panel-heading"><h2>JSON input</h2><span class="step-label">PASTE OR TYPE</span></div><textarea class="utility-textarea" id="json-input" aria-label="JSON input" spellcheck="false" placeholder=\'{"name":"Toolish","private":true}\'></textarea><label><span class="field-label">Indent width</span><select class="form-control" id="json-indent"><option value="2">2 spaces</option><option value="4">4 spaces</option></select></label><div class="form-actions"><button class="button button-dark" data-json="format">Format</button><button class="button button-light" data-json="minify">Minify</button><button class="button button-light" data-json="validate">Validate</button></div><p class="notice" id="json-notice" role="status">Your data stays in this tab.</p></section><section class="panel"><div class="panel-heading"><h2>Result</h2><span class="step-label">OUTPUT</span></div><textarea class="utility-textarea" id="json-output" aria-label="JSON result" spellcheck="false"></textarea><div class="form-actions"><button class="button button-dark" id="json-copy" disabled>Copy result</button><button class="button button-quiet" id="json-download" disabled>Download JSON</button></div></section></div>',
+    csv: '<div class="panel"><div class="panel-heading"><h2>CSV or JSON input</h2><span class="step-label">DATA CONVERTER</span></div><textarea class="utility-textarea" id="csv-input" aria-label="CSV or JSON input" spellcheck="false" placeholder="name,city&#10;Ada,London&#10;Sam,Delhi"></textarea><div class="form-actions"><button class="button button-dark" data-csv="csv-json">CSV to JSON</button><button class="button button-light" data-csv="json-csv">JSON to CSV</button><button class="button button-light" data-csv="preview">Preview table</button></div><p class="notice" id="csv-notice" role="status">CSV uses the first row as column names.</p><div class="table-scroll" id="csv-table" hidden></div><label class="field-label" for="csv-output">Converted output</label><textarea class="utility-textarea compact-textarea" id="csv-output" aria-label="Converted output" spellcheck="false"></textarea><div class="form-actions"><button class="button button-dark" id="csv-copy" disabled>Copy output</button><button class="button button-quiet" id="csv-download" disabled>Download output</button></div></div>',
     archive: '<div class="workbench-grid"><section class="panel"><div class="panel-heading"><h2>Create an archive</h2><span class="step-label">ZIP</span></div><label class="dropzone" id="zip-drop"><input id="zip-files" type="file" multiple /><span class="drop-icon"><span data-lucide="upload"></span></span><strong>Choose files to bundle</strong><small>Folders are not read automatically.</small></label><div class="file-list" id="zip-list"></div><label><span class="field-label">Archive name</span><input class="form-control" id="zip-name" value="toolish-files.zip" /></label><div class="form-actions"><button class="button button-dark" id="zip-run" disabled>Create ZIP</button></div><p class="notice" id="zip-notice" role="status">Choose one or more files.</p><div class="result-box" id="zip-result" hidden></div></section><section class="panel"><div class="panel-heading"><h2>Unpack an archive</h2><span class="step-label">UNZIP</span></div><label class="dropzone" id="unzip-drop"><input id="unzip-file" type="file" accept=".zip,application/zip" /><span class="drop-icon"><span data-lucide="upload"></span></span><strong>Choose a ZIP file</strong><small>Unpacked files are offered for download.</small></label><div class="file-list" id="unzip-list"></div><p class="notice" id="unzip-notice" role="status">Encrypted archives are not supported.</p></section></div>',
     rename: '<div class="workbench-grid"><section class="panel"><div class="panel-heading"><h2>Choose files</h2><span class="step-label">SOURCE</span></div><label class="dropzone" id="rename-drop"><input id="rename-files" type="file" multiple /><span class="drop-icon"><span data-lucide="upload"></span></span><strong>Select files to rename</strong><small>Original files stay unchanged.</small></label><div class="file-list" id="rename-list"></div></section><section class="panel"><div class="panel-heading"><h2>Set a naming pattern</h2><span class="step-label">COPIES</span></div><div class="form-stack"><label><span class="field-label">Prefix</span><input class="form-control" id="rename-prefix" /></label><label><span class="field-label">Suffix</span><input class="form-control" id="rename-suffix" /></label><label><span class="field-label">Numbering starts at</span><input class="form-control" id="rename-start" type="number" min="0" value="1" /></label><p class="notice" id="rename-notice"></p><button class="button button-dark" id="rename-run" disabled>Download renamed files as ZIP</button></div></section></div>',
     inspect: '<div class="panel"><div class="panel-heading"><h2>Choose files to inspect</h2><span class="step-label">LOCAL DETAILS</span></div><label class="dropzone" id="inspect-drop"><input id="inspect-files" type="file" multiple /><span class="drop-icon"><span data-lucide="upload"></span></span><strong>Choose one or more files</strong><small>Image dimensions, audio duration, and PDF page count are checked when supported.</small></label><div class="inspect-results" id="inspect-results"><div class="empty-list">File details appear here.</div></div></div>',
@@ -103,6 +103,7 @@
   const saveBlob = (blob, filename) => { const url = URL.createObjectURL(blob); const link = document.createElement("a"); link.href = url; link.download = filename; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1500); };
   const copyText = async (text) => { try { await navigator.clipboard.writeText(text); if (typeof toast === "function") toast("Copied to clipboard."); return true; } catch { return false; } };
   const makeResult = (box, blob, filename, detail) => {
+    if (typeof releaseBlobLinks === "function") releaseBlobLinks(box);
     box.replaceChildren(); box.hidden = false;
     const title = document.createElement("p"); title.className = "result-title"; title.textContent = "Ready to download";
     const meta = document.createElement("p"); meta.className = "result-detail"; meta.textContent = filename + " · " + (detail || bytesLabel(blob.size));
@@ -111,13 +112,14 @@
   };
 
   function initCleanup() {
-    const input = $("#clean-input"), output = $("#clean-output"), stats = $("#clean-stats");
+    const input = $("#clean-input"), output = $("#clean-output"), stats = $("#clean-stats"), copy = $("#clean-copy");
+    copy.disabled = !output.value;
     const update = () => {
       const value = input.value;
       const words = value.trim() ? value.trim().split(/\s+/u).length : 0;
       stats.textContent = words + " words · " + value.length + " characters · " + (value ? value.split(/\r\n|\r|\n/).length : 0) + " lines";
     };
-    input.addEventListener("input", update);
+    input.addEventListener("input", () => { output.value = ""; copy.disabled = true; update(); });
     $$("[data-clean]").forEach((button) => button.addEventListener("click", () => {
       let lines = input.value.split(/\r\n|\r|\n/);
       const action = button.dataset.clean;
@@ -133,9 +135,11 @@
       if (action === "upper") text = input.value.toLocaleUpperCase();
       if (action === "title") text = input.value.toLocaleLowerCase().replace(/(^|[\s([{])\p{L}/gu, (match) => match.toLocaleUpperCase());
       output.value = text;
+      copy.disabled = !output.value;
       update();
     }));
-    $("#clean-copy").addEventListener("click", async () => { if (!await copyText(output.value)) { output.focus(); output.select(); notice(stats, "Select the result and copy it with your keyboard."); } });
+    output.addEventListener("input", () => { copy.disabled = !output.value; });
+    copy.addEventListener("click", async () => { if (!await copyText(output.value)) { output.focus(); output.select(); notice(stats, "Select the result and copy it with your keyboard."); } });
     $("#clean-use").addEventListener("click", () => { input.value = output.value; update(); input.focus(); });
     update();
   }
@@ -161,6 +165,7 @@
       result.replaceChildren(fragment);
       notice(status, added + " added · " + removed + " removed · unchanged lines kept in place.", "success");
     });
+    [left, right].forEach((input) => input.addEventListener("input", () => { result.replaceChildren(); notice(status, "Text changed. Run the comparison again."); }));
   }
 
   const escapeHtml = (value) => value.replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
@@ -207,43 +212,89 @@
   }
 
   function initJson() {
-    const input = $("#json-input"), output = $("#json-output"), status = $("#json-notice");
+    const input = $("#json-input"), output = $("#json-output"), status = $("#json-notice"), copy = $("#json-copy"), download = $("#json-download");
+    copy.disabled = download.disabled = !output.value;
     $$("[data-json]").forEach((button) => button.addEventListener("click", () => {
       try {
         const value = JSON.parse(input.value);
+        if (button.dataset.json === "validate") {
+          output.value = input.value;
+          copy.disabled = download.disabled = false;
+          notice(status, "Valid JSON · " + output.value.length + " characters.", "success");
+          return;
+        }
         output.value = button.dataset.json === "minify" ? JSON.stringify(value) : JSON.stringify(value, null, Number($("#json-indent").value));
+        copy.disabled = download.disabled = !output.value;
         notice(status, "Valid JSON · " + output.value.length + " characters.", "success");
-      } catch (error) { output.value = ""; notice(status, "Could not parse JSON: " + error.message, "error"); }
+      } catch (error) { output.value = ""; copy.disabled = download.disabled = true; notice(status, "Could not parse JSON: " + error.message, "error"); }
     }));
+    input.addEventListener("input", () => { output.value = ""; copy.disabled = download.disabled = true; notice(status, "Input changed. Validate or format it again."); });
+    output.addEventListener("input", () => { copy.disabled = download.disabled = !output.value; });
     $("#json-copy").addEventListener("click", async () => { if (!await copyText(output.value)) { output.focus(); output.select(); notice(status, "Select the result and copy it with your keyboard."); } });
     $("#json-download").addEventListener("click", () => output.value ? saveBlob(new Blob([output.value], { type: "application/json;charset=utf-8" }), "formatted.json") : notice(status, "Format valid JSON first.", "error"));
   }
 
   function parseCsv(text) {
-    const rows = []; let row = [], field = "", quoted = false;
+    text = text.replace(/^\uFEFF/, "");
+    const rows = []; let row = [], field = "", state = "start";
+    const pushField = () => { row.push(field); field = ""; state = "start"; };
+    const pushRow = () => { rows.push(row); row = []; };
     for (let i = 0; i < text.length; i++) {
       const char = text[i];
-      if (quoted) {
+      if (state === "quoted") {
         if (char === '"' && text[i + 1] === '"') { field += '"'; i++; }
-        else if (char === '"') quoted = false;
+        else if (char === '"') state = "after-quote";
         else field += char;
-      } else if (char === '"' && field === "") quoted = true;
-      else if (char === ",") { row.push(field); field = ""; }
-      else if (char === "\n" || char === "\r") { if (char === "\r" && text[i + 1] === "\n") i++; row.push(field); rows.push(row); row = []; field = ""; }
-      else field += char;
+        continue;
+      }
+      if (state === "after-quote") {
+        if (char === ",") pushField();
+        else if (char === "\n" || char === "\r") {
+          if (char === "\r" && text[i + 1] === "\n") i++;
+          pushField(); pushRow();
+        } else if (char === " " || char === "\t") {
+          // Ignore whitespace between a closing quote and the next delimiter.
+        } else throw new Error("Unexpected text after a quoted CSV field.");
+        continue;
+      }
+      if (char === '"') {
+        if (state !== "start") throw new Error("A quote inside a CSV field must be inside quotes and doubled.");
+        state = "quoted";
+      } else if (char === ",") pushField();
+      else if (char === "\n" || char === "\r") {
+        if (char === "\r" && text[i + 1] === "\n") i++;
+        pushField(); pushRow();
+      } else { field += char; state = "unquoted"; }
     }
-    if (quoted) throw new Error("A quoted CSV field was not closed.");
-    if (field.length || row.length) { row.push(field); rows.push(row); }
+    if (state === "quoted") throw new Error("A quoted CSV field was not closed.");
+    if (state !== "start" || field.length || row.length) { pushField(); pushRow(); }
     return rows;
   }
   function csvObjects(text) {
     const rows = parseCsv(text);
     if (!rows.length) return { headers: [], objects: [] };
-    const headers = rows[0].map((value, index) => value.trim() || "column_" + (index + 1));
-    const objects = rows.slice(1).filter((row) => row.some((value) => value !== "")).map((row) => {
-      const obj = {}; headers.forEach((key, index) => { obj[key] = row[index] ?? ""; }); return obj;
+    const used = new Set();
+    let renamedHeaders = false;
+    const headers = rows[0].map((value, index) => {
+      const base = value.trim() || "column_" + (index + 1);
+      let key = base, suffix = 2;
+      while (used.has(key)) key = `${base}_${suffix++}`;
+      if (key !== base) renamedHeaders = true;
+      if (base !== value.trim()) renamedHeaders = true;
+      used.add(key);
+      return key;
     });
-    return { headers, objects };
+    const columnCount = rows.reduce((maximum, current) => Math.max(maximum, current.length), headers.length);
+    while (headers.length < columnCount) {
+      const base = "column_" + (headers.length + 1);
+      let key = base, suffix = 2;
+      while (used.has(key)) key = `${base}_${suffix++}`;
+      used.add(key); headers.push(key); renamedHeaders = true;
+    }
+    const objects = rows.slice(1).filter((row) => row.some((value) => value !== "")).map((row) => {
+      const obj = Object.create(null); headers.forEach((key, index) => { obj[key] = row[index] ?? ""; }); return obj;
+    });
+    return { headers, objects, renamedHeaders };
   }
   const csvCell = (value) => {
     const text = value == null ? "" : typeof value === "object" ? JSON.stringify(value) : String(value);
@@ -261,7 +312,9 @@
     table.append(thead, body); container.append(table); container.hidden = false;
   }
   function initCsv() {
-    const input = $("#csv-input"), output = $("#csv-output"), status = $("#csv-notice"), table = $("#csv-table");
+    const input = $("#csv-input"), output = $("#csv-output"), status = $("#csv-notice"), table = $("#csv-table"), copy = $("#csv-copy"), download = $("#csv-download");
+    copy.disabled = download.disabled = !output.value;
+    let outputType = "";
     $$("[data-csv]").forEach((button) => button.addEventListener("click", () => {
       try {
         const action = button.dataset.csv;
@@ -271,21 +324,28 @@
         if (action === "csv-json") {
           const parsed = csvObjects(input.value);
           output.value = JSON.stringify(parsed.objects, null, 2);
-          renderCsvTable([parsed.headers, ...parsed.objects.map((obj) => parsed.headers.map((key) => obj[key] ?? ""))], table);
-          notice(status, parsed.objects.length + " data rows converted to JSON.", "success"); return;
+          outputType = "json";
+          copy.disabled = download.disabled = !output.value;
+          if (parsed.headers.length) renderCsvTable([parsed.headers, ...parsed.objects.map((obj) => parsed.headers.map((key) => obj[key] ?? ""))], table);
+          else renderCsvTable([], table);
+          notice(status, parsed.objects.length + " data rows converted to JSON." + (parsed.renamedHeaders ? " Duplicate or blank column names were made unique." : ""), "success"); return;
         }
         const values = JSON.parse(input.value);
         if (!Array.isArray(values) || values.some((row) => !row || typeof row !== "object" || Array.isArray(row))) throw new Error("JSON to CSV expects an array of objects.");
         const headers = []; values.forEach((row) => Object.keys(row).forEach((key) => { if (!headers.includes(key)) headers.push(key); }));
         output.value = headers.length ? [headers.map(csvCell).join(","), ...values.map((row) => headers.map((key) => csvCell(row[key])).join(","))].join("\n") : "";
+        outputType = "csv";
+        copy.disabled = download.disabled = !output.value;
         const rows = output.value ? parseCsv(output.value) : [];
         renderCsvTable(rows, table); notice(status, values.length + " data rows converted to CSV.", "success");
-      } catch (error) { notice(status, error.message || "Could not read this data.", "error"); }
+      } catch (error) { output.value = ""; outputType = ""; copy.disabled = download.disabled = true; renderCsvTable([], table); notice(status, error.message || "Could not read this data.", "error"); }
     }));
+    input.addEventListener("input", () => { output.value = ""; outputType = ""; copy.disabled = download.disabled = true; renderCsvTable([], table); notice(status, "Input changed. Convert or preview it again."); });
+    output.addEventListener("input", () => { copy.disabled = download.disabled = !output.value; });
     $("#csv-copy").addEventListener("click", async () => { if (!await copyText(output.value)) { output.focus(); output.select(); notice(status, "Select the output and copy it with your keyboard."); } });
     $("#csv-download").addEventListener("click", () => {
       if (!output.value) return notice(status, "Convert some data first.", "error");
-      const json = output.value.trim().startsWith("[");
+      const json = outputType === "json";
       saveBlob(new Blob([output.value], { type: json ? "application/json;charset=utf-8" : "text/csv;charset=utf-8" }), json ? "converted.json" : "converted.csv");
     });
   }
@@ -299,7 +359,7 @@
       files.forEach((file) => { const row = document.createElement("div"); row.className = "file-row"; const name = document.createElement("span"); name.className = "file-row-name"; name.textContent = file.name; const size = document.createElement("span"); size.className = "file-row-meta"; size.textContent = bytesLabel(file.size); row.append(name, size); zipList.append(row); });
       zipRun.disabled = !files.length;
     };
-    if (typeof wireDropzone === "function") wireDropzone($("#zip-files"), $("#zip-drop"), (incoming) => { files = incoming; listFiles(); });
+    if (typeof wireDropzone === "function") wireDropzone($("#zip-files"), $("#zip-drop"), (incoming) => { files = incoming; releaseBlobLinks($("#zip-result")); $("#zip-result").hidden = true; listFiles(); });
     zipRun.addEventListener("click", async () => {
       if (!window.fflate?.zipSync || !files.length) return;
       zipRun.disabled = true; notice(zipStatus, "Building ZIP on this device…");
@@ -322,6 +382,9 @@
     const unzipList = $("#unzip-list"), unzipStatus = $("#unzip-notice");
     if (typeof wireDropzone === "function") wireDropzone($("#unzip-file"), $("#unzip-drop"), async (incoming) => {
       const file = incoming[0]; if (!file) return;
+      releaseBlobLinks(unzipList);
+      unzipList.replaceChildren();
+      notice(unzipStatus, "Reading the archive on this device…");
       try {
         if (!window.fflate?.unzipSync) throw new Error("The local ZIP helper did not load.");
         if (file.size > 250 * 1048576) throw new Error("This archive exceeds the 250 MB browser memory limit.");
@@ -334,7 +397,6 @@
           },
         });
         const safe = Object.entries(entries).filter(([name]) => !name.endsWith("/") && !name.split(/[\\/]/).includes(".."));
-        unzipList.replaceChildren();
         if (!safe.length) { const empty = document.createElement("div"); empty.className = "empty-list"; empty.textContent = "This ZIP contains no downloadable files."; unzipList.append(empty); }
         for (const [path, bytes] of safe) {
           const filename = cleanFilename(path.split(/[\\/]/).pop() || "file");
@@ -450,23 +512,32 @@
 
   function initQr() {
     const input = $("#qr-input"), preview = $("#qr-preview"), status = $("#qr-notice");
+    const svgButton = $("#qr-svg"), pngButton = $("#qr-png");
     let svg = "";
+    const clearCode = () => {
+      svg = "";
+      preview.replaceChildren();
+      const empty = document.createElement("span"); empty.className = "preview-empty"; empty.textContent = "Your QR code will appear here";
+      preview.append(empty); svgButton.disabled = true; pngButton.disabled = true;
+    };
+    input.addEventListener("input", () => { clearCode(); notice(status, "Content changed. Make a new QR code to refresh the preview."); });
+    $("#qr-level").addEventListener("change", () => { clearCode(); notice(status, "Error correction changed. Make a new QR code to apply it."); });
     $("#qr-run").addEventListener("click", () => {
       const text = input.value.trim();
-      if (!text) return notice(status, "Enter a link or text first.", "error");
+      if (!text) { clearCode(); return notice(status, "Enter a link or text first.", "error"); }
       try {
         const qr = window.qrcode(0, $("#qr-level").value); qr.addData(text); qr.make();
         svg = qr.createSvgTag(7, 4, "QR code", "Toolish QR code");
         preview.innerHTML = svg;
-        $("#qr-svg").disabled = false; $("#qr-png").disabled = false;
+        svgButton.disabled = false; pngButton.disabled = false;
         notice(status, "QR code ready · " + qr.getModuleCount() + " × " + qr.getModuleCount() + " modules.", "success");
       } catch (error) {
-        svg = ""; $("#qr-svg").disabled = true; $("#qr-png").disabled = true;
+        clearCode();
         notice(status, error.message || "That content is too long for a QR code.", "error");
       }
     });
-    $("#qr-svg").addEventListener("click", () => { if (svg) saveBlob(new Blob([svg], { type: "image/svg+xml;charset=utf-8" }), "toolish-qr.svg"); });
-    $("#qr-png").addEventListener("click", async () => {
+    svgButton.addEventListener("click", () => { if (svg) saveBlob(new Blob([svg], { type: "image/svg+xml;charset=utf-8" }), "toolish-qr.svg"); });
+    pngButton.addEventListener("click", async () => {
       if (!svg) return;
       const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml;charset=utf-8" }));
       try {
@@ -546,7 +617,7 @@
       fields.forEach((field) => { field.picker.value = field.text.value.startsWith("#") ? field.text.value : "#" + field.text.value; });
       sample.style.color = "#" + fields[0].text.value.replace(/^#/, ""); sample.style.backgroundColor = "#" + fields[1].text.value.replace(/^#/, "");
       const a = luminance(fg), b = luminance(bg), ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
-      result.textContent = ratio.toFixed(2) + ":1 · AA normal " + (ratio >= 4.5 ? "pass" : "fail") + " · AA large " + (ratio >= 3 ? "pass" : "fail") + " · AAA normal " + (ratio >= 7 ? "pass" : "fail");
+      result.textContent = ratio.toFixed(2) + ":1 · AA normal " + (ratio >= 4.5 ? "pass" : "fail") + " · AA large " + (ratio >= 3 ? "pass" : "fail") + " · AAA normal " + (ratio >= 7 ? "pass" : "fail") + " · AAA large " + (ratio >= 4.5 ? "pass" : "fail");
     };
     fields.forEach((field) => {
       field.picker.addEventListener("input", () => { field.text.value = field.picker.value; update(); });
@@ -584,6 +655,9 @@
       file = incoming[0] || null; buffer = null;
       if (audioUrl) URL.revokeObjectURL(audioUrl);
       if (!file) return;
+      releaseBlobLinks($("#audio-result")); $("#audio-result").hidden = true;
+      $("#audio-start").value = "0";
+      $("#audio-end").value = "";
       $("#audio-chip").textContent = file.name + " · " + bytesLabel(file.size);
       audioUrl = URL.createObjectURL(file); const player = $("#audio-player"); player.src = audioUrl; player.hidden = false;
       run.disabled = true; notice(status, "Reading audio on this device…");
@@ -619,6 +693,7 @@
     $("#metadata-quality").addEventListener("input", () => { $("#metadata-quality-value").textContent = $("#metadata-quality").value + "%"; });
     if (typeof wireDropzone !== "function") return;
     wireDropzone($("#metadata-file"), $("#metadata-drop"), async (incoming) => {
+      releaseBlobLinks($("#metadata-result")); $("#metadata-result").hidden = true;
       try {
         if (bitmap) bitmap.close();
         bitmap = null; file = null;
@@ -692,7 +767,8 @@
   }
 
   function initCodec() {
-    const input = $("#codec-input"), output = $("#codec-output"), status = $("#codec-notice");
+    const input = $("#codec-input"), output = $("#codec-output"), status = $("#codec-notice"), copy = $("#codec-copy");
+    copy.disabled = !output.value;
     const encodeBase64 = (value) => {
       const bytes = new TextEncoder().encode(value); let binary = "";
       for (let offset = 0; offset < bytes.length; offset += 0x8000) binary += String.fromCharCode(...bytes.subarray(offset, offset + 0x8000));
@@ -713,12 +789,15 @@
         output.value = format === "url" ? direction === "encode" ? encodeURIComponent(value) : decodeURIComponent(value)
           : format === "base64" ? direction === "encode" ? encodeBase64(value) : decodeBase64(value)
           : direction === "encode" ? encodeHtml(value) : decodeHtml(value);
+        copy.disabled = !output.value;
         notice(status, direction === "encode" ? "Text encoded." : "Text decoded.", "success");
-      } catch { notice(status, "That input is not valid for this format.", "error"); }
+      } catch { output.value = ""; copy.disabled = true; notice(status, "That input is not valid for this format.", "error"); }
     };
     $("#codec-encode").addEventListener("click", () => convert("encode"));
     $("#codec-decode").addEventListener("click", () => convert("decode"));
-    $("#codec-copy").addEventListener("click", async () => { if (!await copyText(output.value)) { output.focus(); output.select(); notice(status, "Select the result and copy it with your keyboard."); } });
+    [input, $("#codec-format")].forEach((control) => control.addEventListener(control === input ? "input" : "change", () => { output.value = ""; copy.disabled = true; notice(status, "Input changed. Encode or decode it again."); }));
+    output.addEventListener("input", () => { copy.disabled = !output.value; });
+    copy.addEventListener("click", async () => { if (!await copyText(output.value)) { output.focus(); output.select(); notice(status, "Select the result and copy it with your keyboard."); } });
   }
 
   function initDates() {

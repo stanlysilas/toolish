@@ -74,6 +74,7 @@ Open the published HTTPS URL once and let the offline cache finish. If the site 
 ## Practical limits
 
 - Image tools use browser canvas and memory. Very large images can exceed the browser’s available memory; image processing rejects files over 100 MB or images over 30 million pixels.
+- PDF merge and split limit combined or individual input to 250 MB. Page numbering and watermarking limits one PDF to 150 MB. Images-to-PDF limits selected files to 250 MB combined and 60 million pixels.
 - ZIP creation, unpacking, renaming, and checksum tools limit selected/input data to 250 MB. Unpacking also limits expanded content to 250 MB. Encrypted ZIP files are not supported.
 - Audio trim depends on the browser’s audio decoder and produces uncompressed WAV, which can be much larger than the source. The input limit is 150 MB.
 - The portrait cutout is intended for people. It is not an object or pet background remover.
